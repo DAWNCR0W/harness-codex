@@ -1,0 +1,34 @@
+runtime:
+  provider: openai-codex
+  default_execution_mode: virtual-team
+  supported_execution_modes:
+    - virtual-team
+    - delegated-subagents
+    - hybrid
+  delegated_subagent_policy:
+    require_explicit_user_intent: true
+  tool_mapping:
+    pointer_file: AGENTS.md
+    project_manifest: .codex-harness/manifest.json
+    run_manifest: .codex-harness/runs/<run-id>/run-manifest.json
+    task_board: .codex-harness/runs/<run-id>/task-board.json
+    mailbox: .codex-harness/runs/<run-id>/mailbox.json
+    shared_context: .codex-harness/runs/<run-id>/shared-context.json
+    rounds_root: .codex-harness/runs/<run-id>/rounds/
+    round_packet: .codex-harness/runs/<run-id>/rounds/round-xxxx/packets/<role>.md
+    role_report: .codex-harness/runs/<run-id>/rounds/round-xxxx/reports/<role>.json
+  team_protocol:
+    shared_memory: shared-context snapshot
+    peer_coordination: direct mailbox relay
+    round_contract: packet-in report-out
+  delegated_round_loop:
+    prepare_command: harness-codex prepare-round --project-root <project> --run-id <run-id>
+    round_manifest: .codex-harness/runs/<run-id>/rounds/round-xxxx/round.json
+    spawn_rule: one subagent per ready role packet
+    ingest_command: harness-codex ingest-report --project-root <project> --run-id <run-id> --report-path <abs-path>
+    repeat_until: only orchestrator or integration tasks remain
+  delegated_tools:
+    spawn: spawn_agent
+    send: send_input
+    wait: wait_agent
+    close: close_agent

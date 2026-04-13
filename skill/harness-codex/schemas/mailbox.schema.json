@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness Codex Mailbox",
+  "type": "object",
+  "required": ["schema_version", "kind", "run_id", "updated_at", "messages"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "kind": { "const": "mailbox" },
+    "run_id": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from_role", "to_role", "kind", "body", "status", "created_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "from_role": { "type": "string" },
+          "to_role": { "type": "string" },
+          "kind": { "type": "string" },
+          "body": { "type": "string" },
+          "artifact_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "round_number": { "type": ["integer", "null"] },
+          "status": {
+            "type": "string",
+            "enum": ["queued", "delivered", "consumed"]
+          },
+          "created_at": { "type": "string" }
+        }
+      }
+    }
+  }
+}

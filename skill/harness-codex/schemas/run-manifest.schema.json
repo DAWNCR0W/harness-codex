@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness Codex Run Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "run_id",
+    "domain",
+    "goal",
+    "default_execution_mode",
+    "phase",
+    "state",
+    "roles",
+    "brief_path",
+    "task_board_path",
+    "mailbox_path",
+    "shared_context_path",
+    "artifact_root",
+    "rounds_root",
+    "summary_path",
+    "created_at",
+    "updated_at",
+    "input_summary",
+    "output_paths",
+    "resume_of",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "kind": { "const": "run-manifest" },
+    "run_id": { "type": "string" },
+    "domain": { "type": "string" },
+    "goal": { "type": "string" },
+    "default_execution_mode": { "type": "string" },
+    "phase": { "type": "string" },
+    "state": {
+      "type": "string",
+      "enum": [
+        "created",
+        "prepared",
+        "running",
+        "awaiting_review",
+        "awaiting_user_input",
+        "blocked",
+        "completed",
+        "partially_completed",
+        "failed",
+        "archived"
+      ]
+    },
+    "roles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "brief_path": { "type": "string" },
+    "task_board_path": { "type": "string" },
+    "mailbox_path": { "type": "string" },
+    "shared_context_path": { "type": "string" },
+    "artifact_root": { "type": "string" },
+    "rounds_root": { "type": "string" },
+    "summary_path": { "type": "string" }
+    ,
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "input_summary": { "type": "string" },
+    "output_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "resume_of": { "type": ["string", "null"] },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

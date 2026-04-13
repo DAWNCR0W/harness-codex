@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness Codex Task Board",
+  "type": "object",
+  "required": ["schema_version", "kind", "run_id", "updated_at", "items"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "kind": { "const": "task-board" },
+    "run_id": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "phase",
+          "owner_role",
+          "status",
+          "claimed_by",
+          "claimed_at",
+          "input_refs",
+          "output_refs",
+          "retry_count",
+          "notes"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "phase": { "type": "string" },
+          "owner_role": { "type": "string" },
+          "depends_on": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "ready",
+              "in_progress",
+              "awaiting_review",
+              "completed",
+              "blocked",
+              "failed",
+              "skipped"
+            ]
+          },
+          "claimed_by": { "type": ["string", "null"] },
+          "claimed_at": { "type": ["string", "null"] },
+          "input_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "output_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "retry_count": { "type": "integer" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

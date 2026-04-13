@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness Codex Role Report",
+  "type": "object",
+  "required": [
+    "run_id",
+    "role",
+    "round_number",
+    "summary",
+    "primary_artifact",
+    "completed_tasks",
+    "blocked_tasks",
+    "supporting_artifacts",
+    "facts",
+    "decisions",
+    "open_questions",
+    "messages_to_roles",
+    "notes",
+    "created_at"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "role": { "type": "string" },
+    "round_number": { "type": "integer" },
+    "summary": { "type": "string" },
+    "primary_artifact": { "type": "string" },
+    "completed_tasks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blocked_tasks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "supporting_artifacts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "facts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "messages_to_roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from_role", "to_role", "kind", "body", "status", "created_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "from_role": { "type": "string" },
+          "to_role": { "type": "string" },
+          "kind": { "type": "string" },
+          "body": { "type": "string" },
+          "artifact_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "round_number": { "type": ["integer", "null"] },
+          "status": { "type": "string" },
+          "created_at": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string" },
+    "created_at": { "type": "string" }
+  }
+}

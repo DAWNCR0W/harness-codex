@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness Codex Shared Context",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "run_id",
+    "summary",
+    "facts",
+    "decisions",
+    "open_questions",
+    "artifact_index",
+    "role_summaries",
+    "updated_at",
+    "last_round"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "kind": { "const": "shared-context" },
+    "run_id": { "type": "string" },
+    "summary": { "type": "string" },
+    "facts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "artifact_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "path", "summary", "created_at", "tags"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "path": { "type": "string" },
+          "summary": { "type": "string" },
+          "created_at": { "type": "string" },
+          "round_number": { "type": ["integer", "null"] },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "role_summaries": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "updated_at": { "type": "string" },
+    "last_round": { "type": "integer" }
+  }
+}

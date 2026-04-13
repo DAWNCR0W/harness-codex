@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness Codex Team Round",
+  "type": "object",
+  "required": [
+    "run_id",
+    "round_number",
+    "phase",
+    "status",
+    "ready_roles",
+    "packets",
+    "created_at"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "round_number": { "type": "integer" },
+    "phase": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["prepared", "completed"]
+    },
+    "ready_roles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "packets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "round_number",
+          "role",
+          "phase",
+          "packet_path",
+          "report_path",
+          "role_file",
+          "skill_path",
+          "agent_type_hint",
+          "tasks",
+          "mailbox_message_ids",
+          "artifact_refs",
+          "write_scopes",
+          "created_at"
+        ],
+        "properties": {
+          "run_id": { "type": "string" },
+          "round_number": { "type": "integer" },
+          "role": { "type": "string" },
+          "phase": { "type": "string" },
+          "packet_path": { "type": "string" },
+          "report_path": { "type": "string" },
+          "role_file": { "type": "string" },
+          "skill_path": { "type": "string" },
+          "agent_type_hint": { "type": "string" },
+          "tasks": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "mailbox_message_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "artifact_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "write_scopes": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "created_at": { "type": "string" }
+        }
+      }
+    },
+    "created_at": { "type": "string" },
+    "completed_at": { "type": ["string", "null"] }
+  }
+}

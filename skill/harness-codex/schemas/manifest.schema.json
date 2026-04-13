@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness Codex Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "created_at",
+    "updated_at",
+    "domain",
+    "goal",
+    "triggers",
+    "default_execution_mode",
+    "supported_execution_modes",
+    "supported_patterns",
+    "roles",
+    "skills",
+    "orchestrators",
+    "history_file",
+    "eval_root",
+    "runs_root",
+    "pointer_file",
+    "compatibility_layers"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "kind": { "const": "codex-harness-manifest" },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "domain": { "type": "string" },
+    "goal": { "type": "string" },
+    "triggers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "default_execution_mode": { "type": "string" },
+    "supported_execution_modes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "supported_patterns": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "summary", "skill", "built_in_agent", "responsibilities", "file"],
+        "properties": {
+          "name": { "type": "string" },
+          "summary": { "type": "string" },
+          "skill": { "type": "string" },
+          "built_in_agent": { "type": "string" },
+          "responsibilities": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "file": { "type": "string" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "directory", "summary"],
+        "properties": {
+          "name": { "type": "string" },
+          "directory": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "orchestrators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "file", "mode"],
+        "properties": {
+          "name": { "type": "string" },
+          "file": { "type": "string" },
+          "mode": { "type": "string" }
+        }
+      }
+    },
+    "history_file": { "type": "string" },
+    "eval_root": { "type": "string" },
+    "runs_root": { "type": "string" },
+    "pointer_file": { "type": "string" },
+    "compatibility_layers": {
+      "type": "object",
+      "properties": {
+        "team_runtime": { "type": "string" },
+        "pointer_mechanism": { "type": "string" },
+        "task_board": { "type": "string" },
+        "mail_relay": { "type": "string" }
+      },
+      "required": ["team_runtime", "pointer_mechanism", "task_board", "mail_relay"]
+    }
+  }
+}
